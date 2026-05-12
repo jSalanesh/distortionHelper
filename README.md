@@ -1,6 +1,6 @@
 # Cognitive Helper
 
-A Flask-based web application for identifying and reframing cognitive distortions using AI. Inspired by the book *Feeling Good* by David Burns.
+A Flask-based web application for identifying and reframing cognitive distortions using AI. Inspired by the book *Feeling Good* by David Burns. I used a database this time instead of saving in a JSON file.
 
 ## Features
 
@@ -36,7 +36,7 @@ A Flask-based web application for identifying and reframing cognitive distortion
    ```
    pip install -r requirements.txt
    ```
-4. Create a `stuff.env` file with your API key:
+4. Create a `.env` file with your API key:
    ```
    API_KEY=your_deepseek_api_key_here
    ```
