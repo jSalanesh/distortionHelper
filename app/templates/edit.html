@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Edit Thought{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">All Thoughts</a></li>
+        <li class="breadcrumb-item"><a href="{{ url_for('main.show', id=thought.id) }}">Thought #{{ thought.id }}</a></li>
+        <li class="breadcrumb-item active">Edit</li>
+    </ol>
+</nav>
+
+<h1>Edit Thought</h1>
+<form method="POST" action="{{ url_for('main.update', id=thought.id) }}">
+    <div class="mb-3">
+        <label for="automatic_thought" class="form-label">Automatic Thought</label>
+        <textarea name="automatic_thought" id="automatic_thought" class="form-control" rows="3" required>{{ thought.automatic_thought }}</textarea>
+    </div>
+    <div class="mb-3">
+        <label for="cognitive_distortions" class="form-label">Cognitive Distortions (comma-separated)</label>
+        <input name="cognitive_distortions" id="cognitive_distortions" class="form-control"
+               value="{{ thought.distortions_list() | join(', ') }}">
+    </div>
+    <div class="mb-3">
+        <label for="rational_response" class="form-label">Rational Response</label>
+        <textarea name="rational_response" id="rational_response" class="form-control" rows="4">{{ thought.rational_response }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-primary">Save Changes</button>
+    <a href="{{ url_for('main.show', id=thought.id) }}" class="btn btn-outline-secondary">Cancel</a>
+</form>
+{% endblock %}

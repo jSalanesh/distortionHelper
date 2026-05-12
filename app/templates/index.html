@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}All Thoughts{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>All Thoughts</h1>
+    <a href="{{ url_for('main.new') }}" class="btn btn-primary">+ New Thought</a>
+</div>
+
+{% if thoughts %}
+    <div class="list-group">
+        {% for thought in thoughts %}
+            <a href="{{ url_for('main.show', id=thought.id) }}"
+               class="list-group-item list-group-item-action">
+                <div class="d-flex w-100 justify-content-between">
+                    <h5 class="mb-1">{{ thought.automatic_thought[:100] }}{% if thought.automatic_thought|length > 100 %}&hellip;{% endif %}</h5>
+                    <small>{{ thought.updated_at.strftime('%Y-%m-%d %H:%M') }}</small>
+                </div>
+                {% if thought.distortions_list() %}
+                    <div class="mt-1">
+                        {% for d in thought.distortions_list() %}
+                            <span class="badge bg-warning text-dark">{{ d }}</span>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </a>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="alert alert-info">No thoughts recorded yet.
+        <a href="{{ url_for('main.new') }}" class="alert-link">Add your first thought</a>.
+    </div>
+{% endif %}
+{% endblock %}

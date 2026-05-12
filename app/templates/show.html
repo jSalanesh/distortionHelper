@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Thought Detail{% endblock %}
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="{{ url_for('main.index') }}">All Thoughts</a></li>
+        <li class="breadcrumb-item active">Thought #{{ thought.id }}</li>
+    </ol>
+</nav>
+
+<div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Automatic Thought</span>
+        <small class="text-muted">Created {{ thought.created_at.strftime('%Y-%m-%d %H:%M') }}
+            {% if thought.updated_at != thought.created_at %}&middot; Updated {{ thought.updated_at.strftime('%Y-%m-%d %H:%M') }}{% endif %}</small>
+    </div>
+    <div class="card-body">
+        <p class="card-text fs-5">{{ thought.automatic_thought }}</p>
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">Cognitive Distortions</div>
+    <div class="card-body">
+        {% if thought.distortions_list() %}
+            {% for d in thought.distortions_list() %}
+                <span class="badge bg-warning text-dark fs-6 me-1">{{ d }}</span>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted mb-0">No distortions identified.</p>
+        {% endif %}
+    </div>
+</div>
+
+<div class="card mb-4">
+    <div class="card-header">Rational Response</div>
+    <div class="card-body">
+        <p class="card-text">{{ thought.rational_response or 'No rational response available.' }}</p>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a href="{{ url_for('main.edit', id=thought.id) }}" class="btn btn-secondary">Edit</a>
+    <form action="{{ url_for('main.reanalyze', id=thought.id) }}" method="POST" style="display:inline;">
+        <button type="submit" class="btn btn-info">Re-analyze</button>
+    </form>
+    <form action="{{ url_for('main.delete', id=thought.id) }}" method="POST"
+          onsubmit="return confirm('Delete this thought?');" style="display:inline;">
+        <button type="submit" class="btn btn-danger">Delete</button>
+    </form>
+</div>
+{% endblock %}

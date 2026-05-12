@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}New Thought{% endblock %}
+{% block content %}
+<h1>What are you thinking right now?</h1>
+<form method="POST" action="{{ url_for('main.create') }}">
+    <div class="mb-3">
+        <textarea name="automatic_thought" class="form-control form-control-lg" rows="4"
+                  placeholder="Type your automatic thought here&hellip;" required></textarea>
+    </div>
+    <button type="submit" class="btn btn-primary btn-lg">Analyze</button>
+    <a href="{{ url_for('main.index') }}" class="btn btn-outline-secondary btn-lg">Cancel</a>
+</form>
+{% endblock %}

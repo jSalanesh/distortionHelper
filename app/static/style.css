@@ -1,0 +1,7 @@
+body {
+    padding-bottom: 2rem;
+}
+
+.list-group-item h5 {
+    color: var(--bs-info);
+}
